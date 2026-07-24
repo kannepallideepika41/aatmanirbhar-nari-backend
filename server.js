@@ -26,11 +26,18 @@ app.get("/", (req, res) => {
 
 
 // routes
-app.use("/api/auth", authRoutes);
-app.use("/api/business", businessRoutes);
-
-const PORT = 5000;
-
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
+app.get("/", (req, res) => {
+    res.status(200).json({
+        project: "Aatmanirbhar Nari - Home Business Enablement Portal",
+        developer: "Deepika",
+        status: "Backend Running Successfully ✅",
+        version: "1.0",
+        techStack: ["Node.js", "Express.js", "MongoDB Atlas"],
+        endpoints: {
+            register: "POST /api/auth/register",
+            login: "POST /api/auth/login",
+            addBusiness: "POST /api/business/add-business",
+            allBusinesses: "GET /api/business/all"
+        }
+    });
 });
