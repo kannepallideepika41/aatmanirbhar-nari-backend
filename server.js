@@ -1,3 +1,15 @@
+const express = require("express");
+const connectDB = require("./config/db");
+
+const authRoutes = require("./routes/authRoutes");
+const businessRoutes = require("./routes/businessRoutes");
+
+const app = express();
+
+connectDB();
+
+app.use(express.json());
+
 app.get("/", (req, res) => {
     res.send(`
     <!DOCTYPE html>
@@ -22,7 +34,6 @@ app.get("/", (req, res) => {
                 box-shadow:0 0 15px rgba(0,0,0,.15);
             }
             h1{color:#2e7d32;}
-            h3{margin-top:25px;}
             code{
                 display:block;
                 background:#f2f2f2;
@@ -30,57 +41,32 @@ app.get("/", (req, res) => {
                 margin:8px 0;
                 border-radius:5px;
             }
-            .status{
-                color:green;
-                font-weight:bold;
-            }
         </style>
     </head>
     <body>
+        <div class="card">
+            <h1>🚀 Aatmanirbhar Nari Backend API</h1>
+            <p>Backend for Home Business Enablement Portal.</p>
+            <p><b>Developer:</b> Deepika</p>
+            <p style="color:green;"><b>Backend Running Successfully ✅</b></p>
 
-    <div class="card">
+            <h3>Available APIs</h3>
 
-    <h1>🚀 Aatmanirbhar Nari Backend API</h1>
-
-   <p>
-This project is developed to empower women entrepreneurs by providing a secure platform to register, authenticate, and manage home-based businesses using REST APIs.
-</p>
-
-    <p><b>Developer:</b> Deepika</p>
-
-    <p class="status">🟢 Backend Status : Running Successfully</p>
-
-    <h3>Technology Stack</h3>
-
-    <ul>
-    <li>Node.js</li>
-    <li>Express.js</li>
-    <li>MongoDB Atlas</li>
-    <li>JWT Authentication</li>
-    <li>Render Deployment</li>
-    </ul>
-
-    <h3>Available APIs</h3>
-
-    <code>POST /api/auth/register</code>
-
-    <code>POST /api/auth/login</code>
-
-    <code>POST /api/business/add-business</code>
-
-    <code>GET /api/business/all</code>
-    <hr>
-
-<p>
-<b>Version:</b> 1.0
-</p>
-
-<p>
-Developed as a Full Stack Web Development Project using Node.js, Express.js, MongoDB Atlas, and Render.
-</p>
-    </div>
-
+            <code>POST /api/auth/register</code>
+            <code>POST /api/auth/login</code>
+            <code>POST /api/business/add-business</code>
+            <code>GET /api/business/all</code>
+        </div>
     </body>
     </html>
     `);
+});
+
+app.use("/api/auth", authRoutes);
+app.use("/api/business", businessRoutes);
+
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
 });
