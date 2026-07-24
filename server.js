@@ -11,8 +11,19 @@ connectDB();
 app.use(express.json());
 
 app.get("/", (req, res) => {
-    res.send("Aatmanirbhar Nari Backend is Running 🚀");
+    res.json({
+        project: "Aatmanirbhar Nari - Home Business Enablement Portal",
+        status: "Backend Running Successfully ✅",
+        version: "1.0",
+        developedBy: "Deepika",
+        endpoints: {
+            register: "/api/auth/register",
+            login: "/api/auth/login",
+            addBusiness: "/api/business/add-business"
+        }
+    });
 });
+
 
 // routes
 app.use("/api/auth", authRoutes);
