@@ -42,10 +42,9 @@ app.get("/", (req, res) => {
 
     <h1>🚀 Aatmanirbhar Nari Backend API</h1>
 
-    <p>
-    A backend system developed to support women entrepreneurs by managing
-    authentication and business registration services.
-    </p>
+   <p>
+This project is developed to empower women entrepreneurs by providing a secure platform to register, authenticate, and manage home-based businesses using REST APIs.
+</p>
 
     <p><b>Developer:</b> Deepika</p>
 
@@ -70,7 +69,15 @@ app.get("/", (req, res) => {
     <code>POST /api/business/add-business</code>
 
     <code>GET /api/business/all</code>
+    <hr>
 
+<p>
+<b>Version:</b> 1.0
+</p>
+
+<p>
+Developed as a Full Stack Web Development Project using Node.js, Express.js, MongoDB Atlas, and Render.
+</p>
     </div>
 
     </body>
